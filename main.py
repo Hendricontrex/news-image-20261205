@@ -1159,7 +1159,7 @@ def build():
 
 def main():
     cv, dc_px = build()
-    out_dir = os.path.join(_HERE, "out")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", os.path.join(_HERE, "out"))
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.png")
     size = write_png(path, cv)
